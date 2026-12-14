@@ -4,9 +4,9 @@
 // manage a persistent candy list
 
 // TODO: add your ID header here
-// Your name
-// Date
-// One-line summary of changes made to the code
+// Nathaniel Retherford
+// 12/13/26
+// Complete candy searching and save the list in a formatted file.
 
 #include <iostream>
 #include <vector>
@@ -94,13 +94,16 @@ void searchCandy(const vector<string>& candies) {
     }
     string candyToSearch;
 
-    // TODO: Prompt the user for the candy to search for and
-    //       read it using an input stream.
+    cout << "Enter the name of the candy to search for: ";
+    getline(cin, candyToSearch);
 
     auto it = find(candies.begin(), candies.end(), candyToSearch);
 
-    // TODO: Notify the user whether the candy was found or not
-    //       using an output stream.
+    if (it != candies.end()) {
+        cout << candyToSearch << " is in your list of favorite candies.\n";
+    } else {
+        cout << candyToSearch << " is not in your list.\n";
+    }
 }
 
 // Function to remove a candy by name
@@ -109,8 +112,6 @@ void removeCandy(vector<string>& candies) {
         cout << "No candies to remove.\n";
         return;
     }
-    // TODO: Prompt the user for the candy to remove and read it
-    //       using an input stream.
 
     string candyToRemove;
     cout << "Enter the name of the candy to remove: ";
@@ -128,16 +129,22 @@ void removeCandy(vector<string>& candies) {
 // Function to save candies to a file with fixed-width formatting
 void saveToFile(const vector<string>& candies) {
 
-    // TODO: Open a file for writing and handle errors using an output stream.
+    ofstream outFile("candies.txt");
 
-    // TODO: Check if a file open error occurred and return if it did.
-
-    for (size_t i = 0; i < candies.size(); ++i) {
-        // TODO: Write data to the file using an output stream and any
-        //       formatting specifiers to use left justified, fixed-width
-        //       columns. Refer to the assignment instructions for an example.
+    if (!outFile) {
+        cerr << "Error opening candies.txt.\n";
+        return;
     }
 
-    // TODO: Close the file.
+    outFile << left << setw(10) << "Record #" << setw(15) << "Candy Name"
+            << endl;
+    outFile << string(25, '-') << endl;
+
+    for (size_t i = 0; i < candies.size(); ++i) {
+        outFile << left << setw(10) << i + 1 << setw(15) << candies[i]
+                << endl;
+    }
+
+    outFile.close();
     cout << "Candies saved to 'candies.txt'.\n";
 }
